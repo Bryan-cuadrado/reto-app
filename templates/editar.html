@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Editar reto{% endblock %}
+
+{% block content %}
+<h1 class="text-primary mb-4">✏️ Editar reto</h1>
+
+<form method="POST" class="bg-white p-4 rounded shadow-sm">
+    <div class="mb-3">
+        <label for="titulo" class="form-label">Título</label>
+        <input type="text" id="titulo" name="titulo" value="{{ reto[1] }}" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripción</label>
+        <textarea id="descripcion" name="descripcion" class="form-control" required>{{ reto[2] }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="fecha_inicio" class="form-label">Fecha de inicio</label>
+        <input type="date" id="fecha_inicio" name="fecha_inicio" value="{{ reto[3] }}" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="fecha_fin" class="form-label">Fecha de fin</label>
+        <input type="date" id="fecha_fin" name="fecha_fin" value="{{ reto[4] }}" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="estado" class="form-label">Estado</label>
+        <select id="estado" name="estado" class="form-select">
+            <option value="activo" {% if reto[5] == 'activo' %}selected{% endif %}>Activo</option>
+            <option value="completado" {% if reto[5] == 'completado' %}selected{% endif %}>Completado</option>
+            <option value="abandonado" {% if reto[5] == 'abandonado' %}selected{% endif %}>Abandonado</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar cambios</button>
+    <a href="/" class="btn btn-outline-secondary ms-2">← Volver</a>
+</form>
+{% endblock %}
